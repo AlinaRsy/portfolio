@@ -1,13 +1,32 @@
 import styled from "styled-components";
 import { theme } from "../../styles/Theme.styled";
 import { FlexWrapper } from "../FlexWrapper";
-import { Button } from "../button";
+import { Button } from "../Button";
 import { Icon } from "../icon/Icon";
 import { font } from "../../styles/Common";
-
+import emailjs from "@emailjs/browser";
+import { ElementRef, useRef } from "react";
 export function Form() {
+  const form = useRef<ElementRef<"form">>(null);
+  const sendEmail = (e: any) => {
+    e.preventDefault();
+    if (!form.current) return;
+    emailjs
+      .sendForm("service_jipem5o", "template_wk3weda", form.current, {
+        publicKey: "TPNx-KTMyTXbKtKCM",
+      })
+      .then(
+        () => {
+          console.log("SUCCESS!");
+        },
+        (error) => {
+          console.log("FAILED...", error.text);
+        },
+      );
+      e.target.reset();
+  };
   return (
-    <StyledForm>
+    <StyledForm ref={form} onSubmit={sendEmail}>
       <FlexWrapper direction="column" gap="20px" align="center">
         <FormTitle>Feedback form</FormTitle>
         <FormDescription>
@@ -17,31 +36,67 @@ export function Form() {
         <FieldsWrapper>
           <FieldWrapper>
             <IconWrapper>
-              <Icon iconId="account" width="auto" height="auto" viewBox="-9 -10 40 40" />
+              <Icon
+                iconId="account"
+                width="auto"
+                height="auto"
+                viewBox="-9 -10 40 40"
+              />
             </IconWrapper>
-            <Field aria-label="your name field" placeholder="Your Name" />
+            <Field
+              required
+              name={"user_name"}
+              aria-label="your name field"
+              placeholder="Your Name"
+            />
           </FieldWrapper>
           <FieldWrapper>
             <IconWrapper>
-              <Icon iconId="mail" width="auto" height="auto" viewBox="-7 -10 40 40" />
+              <Icon
+                iconId="mail"
+                width="auto"
+                height="auto"
+                viewBox="-7 -10 40 40"
+              />
             </IconWrapper>
-            <Field aria-label="your mail field" placeholder="Mail Id" />
+            <Field
+              required
+              name={"email"}
+              aria-label="your mail field"
+              placeholder="Mail Id"
+            />
           </FieldWrapper>
           <FieldWrapper>
             <IconWrapper>
-              <Icon iconId="mobile" width="auto" height="auto" viewBox="-11 -8 40 40" />
+              <Icon
+                iconId="mobile"
+                width="auto"
+                height="auto"
+                viewBox="-11 -8 40 40"
+              />
             </IconWrapper>
-            <Field aria-label="your mobile number field" placeholder="Mobile Number" />
+            <Field
+              required
+              name={"mobile_number"}
+              aria-label="your mobile number field"
+              placeholder="Mobile Number"
+            />
           </FieldWrapper>
-          <TextArea aria-label="your feedback field" placeholder="Your Feedback" />
+          <TextArea
+            required
+            name={"message"}
+            aria-label="your feedback field"
+            placeholder="Your Feedback"
+          />
         </FieldsWrapper>
-        <Button>SUBMIT</Button>
+        <Button type="submit">SUBMIT</Button>
       </FlexWrapper>
     </StyledForm>
   );
 }
 
 const StyledForm = styled.form`
+  background-color: white;
   width: 100%;
   padding: 50px;
   box-shadow: ${theme.styles.shadow};
@@ -51,13 +106,13 @@ const StyledForm = styled.form`
     margin-top: 20px;
     width: 220px;
   }
-  @media ${theme.media.tablet}{
+  @media ${theme.media.tablet} {
     padding: 30px;
     margin-bottom: 50px;
   }
 `;
 const FormTitle = styled.h5`
-  ${font({color:theme.colors.primery, weight:600, Fmax:40, Fmin:32})}
+  ${font({ color: theme.colors.primery, weight: 600, Fmax: 40, Fmin: 32 })}
   text-transform: uppercase;
 `;
 const FormDescription = styled.p`
@@ -66,10 +121,10 @@ const FormDescription = styled.p`
   line-height: 26px;
   max-width: 50%;
   margin-bottom: 20px;
-  @media ${theme.media.tablet}{
+  @media ${theme.media.tablet} {
     max-width: 80%;
   }
-  @media ${theme.media.mobile}{
+  @media ${theme.media.mobile} {
     max-width: 100%;
   }
 `;
@@ -78,7 +133,7 @@ const FieldsWrapper = styled.fieldset`
   width: 100%;
   grid-template-columns: 1fr 1fr;
   gap: 20px;
-  @media ${theme.media.mobile}{
+  @media ${theme.media.mobile} {
     grid-template-columns: 1fr;
   }
 `;
@@ -103,7 +158,7 @@ const FieldWrapper = styled.label`
     pointer-events: none;
     border-radius: 10px;
   }
-  @media ${theme.media.mobile}{
+  @media ${theme.media.mobile} {
     grid-column: 1/2;
   }
 `;
@@ -151,7 +206,7 @@ const TextArea = styled.textarea`
   resize: none;
   grid-column: 2/3;
   grid-row: 1/4;
-    @media ${theme.media.mobile}{
+  @media ${theme.media.mobile} {
     grid-column: 1/2;
     grid-row: auto;
   }

@@ -4,10 +4,11 @@ import { FlexWrapper } from "../../../components/FlexWrapper";
 import { Container } from "../../../components/Container";
 import { Form } from "../../../components/form/Form";
 import { font } from "../../../styles/Common";
+import { sectionIdType } from "../../../types/types";
 
-export function Mail() {
+export function Mail({ id }: sectionIdType) {
   return (
-    <StyledMail>
+    <StyledMail id={id}>
       <Container>
         <Form />
         <MailMessage>
@@ -24,7 +25,9 @@ export function Mail() {
     </StyledMail>
   );
 }
-const StyledMail = styled.section``;
+const StyledMail = styled.section`
+  position: relative;
+`;
 const MailMessage = styled.div``;
 const MailText = styled.p`
   ${font({
@@ -41,7 +44,7 @@ const MailText = styled.p`
   align-items: center;
   justify-content: center;
   text-align: center;
-  max-width: 70%;
+  max-width: 890px;
   a {
     background: linear-gradient(
       90deg,
@@ -52,11 +55,11 @@ const MailText = styled.p`
     color: transparent;
   }
   @media ${theme.media.tablet} {
-    max-width: 80%;
+    max-width: 400px;
     line-height: 50px;
   }
   @media ${theme.media.mobile} {
-    max-width: 90%;
+    max-width: 300px;
     line-height: 40px;
   }
 `;

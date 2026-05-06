@@ -1,14 +1,21 @@
 import styled from "styled-components";
 import { FlexWrapper } from "../../components/FlexWrapper";
 import { theme } from "../../styles/Theme.styled";
-import { Icon } from "../../components/icon/Icon";
 import { Socials } from "../../components/socials/Socials";
 import { Container } from "../../components/Container";
 import { Menu } from "../../components/menu/Menu";
 import { Logo } from "../../components/logo/Logo";
-
-export function Footer() {
-  const menuItems = ["Home", "About", "Tech Stack", "Projects", "Contacts"];
+const menuItems = [
+  { title: "Home", sectionId: "main" },
+  { title: "About", sectionId: "main" },
+  { title: "Tech Stack", sectionId: "stack" },
+  { title: "Projects", sectionId: "projects" },
+  { title: "Contact", sectionId: "mail" },
+];
+type FooterProps = {
+  onNavigate: (sectionId: string) => void;
+};
+export function Footer({ onNavigate }: FooterProps) {
   return (
     <StyledFooter>
       <Container>
@@ -28,7 +35,11 @@ export function Footer() {
         </StyledFooterTop>
         <StyledFooterBottom>
           <FlexWrapper justify="space-between" align="center">
-            <Menu color={theme.colors.primery} menuItems={menuItems} />
+            <Menu
+              color={theme.colors.primery}
+              onNavigate={onNavigate}
+              menuItems={menuItems}
+            />
             <StyledCopyright>
               Designed and built by{" "}
               <GradientWrapper>
@@ -43,7 +54,12 @@ export function Footer() {
   );
 }
 const StyledFooter = styled.footer`
+  position: relative;
+  background: white;
   padding: 100px 0 60px 0;
+  @media ${theme.media.tablet} {
+    padding: 70px 0 50px 0;
+  }
   @media ${theme.media.mobile} {
     padding: 50px 0 40px 0;
   }
@@ -55,7 +71,8 @@ const StyledFooterTop = styled.div`
     ${FlexWrapper} {
       ${FlexWrapper} {
         flex-direction: column;
-        gap:20px;
+        gap: 20px;
+        align-items: flex-end;
       }
     }
   }
@@ -68,12 +85,12 @@ const StyledLink = styled.a`
 const StyledFooterBottom = styled.div`
   padding-top: 45px;
   @media ${theme.media.tablet} {
-    nav ul{
-      gap:30px;
+    nav ul {
+      gap: 30px;
     }
-    ${FlexWrapper}{
-        flex-direction: column;
-        gap:30px;
+    ${FlexWrapper} {
+      flex-direction: column;
+      gap: 30px;
     }
   }
 `;

@@ -2,22 +2,26 @@ import styled, { css } from "styled-components";
 import { FlexWrapper } from "../FlexWrapper";
 import { theme } from "../../styles/Theme.styled";
 import { useState } from "react";
-type TabProps = {
-  active?: boolean;
+import { TabItem } from "../../layout/sections/projects/Projects";
+type TabActiveProps = {
+  active: boolean;
 };
-const tabs = ["All", "SPA", "React", "Landing"];
-export function Tabs() {
-  const [activeTab, setActiveTab] = useState("All");
+type TabsProps = {
+  tabsItems: TabItem[];     
+  activeTab: string;             
+  setActiveTab: (status: string) => void; 
+};
+export function Tabs({ tabsItems, activeTab, setActiveTab }: TabsProps) {
   return (
     <StyledTabs>
-      <FlexWrapper gap="20px" justify="center">
-        {tabs.map((item, index) => (
+      <FlexWrapper justify="center">
+        {tabsItems.map((item, index) => (
           <Tab
-            onClick={() => setActiveTab(item)}
-            active={activeTab === item}
+            onClick={() => setActiveTab(item.status)}
+            active={activeTab === item.status}
             key={index}
           >
-            {item}
+            {item.title}
           </Tab>
         ))}
       </FlexWrapper>
@@ -27,7 +31,7 @@ export function Tabs() {
 const StyledTabs = styled.div`
   margin: 20px 0 50px 0;
 `;
-const Tab = styled.button<TabProps>`
+const Tab = styled.button<TabActiveProps>`
   width: 140px;
   padding: 10px 0;
   font-size: 22px;

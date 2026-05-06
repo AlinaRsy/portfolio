@@ -38,7 +38,8 @@ const StyledProject = styled.article`
 `
 const StyledImg = styled.img`
     width: 100%;
-    aspect-ratio: 75/52;
+    /* aspect-ratio: 75/52; */
+    height: 250px;
     object-fit: cover;
     border-radius: 20px 20px 0 0;
     @media ${theme.media.tablet} {
@@ -63,7 +64,12 @@ const StyledDescription = styled.p`
     font-weight: 300;
     color: ${theme.colors.darkGrey};
     margin-bottom: 12px;
-`
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 5;
+    overflow: hidden;
+    text-overflow: ellipsis;
+`;
 const StyledProjectStack = styled.div`
     color: ${theme.colors.primery};
     margin-bottom: 24px;

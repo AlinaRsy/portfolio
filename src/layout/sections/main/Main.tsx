@@ -5,28 +5,37 @@ import { theme } from "../../../styles/Theme.styled";
 import { Container } from "../../../components/Container";
 import iconsSprite from "../../../assets/images/code-svg.svg";
 import { font } from "../../../styles/Common";
-export function Main() {
+import { sectionIdType } from "../../../types/types";
+import { Fade } from "react-awesome-reveal";
+import Tilt from "react-parallax-tilt";
+export function Main({ id }: sectionIdType) {
   return (
-    <StyledMain>
+    <StyledMain id={id}>
       <Container>
         <FlexWrapper align="center" justify="space-between" wrap="wrap">
           <MainTitle>
-            <p>Hi 👋, </p>
+            <p> Hi 👋, </p>
             <p>My name is </p>
             <span>AlinaRsy</span>
             <p>I'm a web developer</p>
           </MainTitle>
-          <PhotoWrapper>
-            <Photo src={photo} alt="Photo" />
-          </PhotoWrapper>
+          <Fade direction={"right"} triggerOnce={true}>
+            <Tilt tiltMaxAngleX={10} tiltMaxAngleY={10}>
+              <PhotoWrapper>
+                <Photo src={photo} alt="Photo" />
+              </PhotoWrapper>
+            </Tilt>
+          </Fade>
         </FlexWrapper>
       </Container>
     </StyledMain>
   );
 }
 const StyledMain = styled.section`
+  position: relative;
   min-height: 100vh;
   display: flex;
+  overflow-x: clip;
   ${FlexWrapper} {
     height: 100%;
   }
@@ -34,7 +43,7 @@ const StyledMain = styled.section`
     padding: 120px 0;
   }
   ${FlexWrapper} {
-    @media ${theme.media.tabletMax} {
+    @media ${theme.media.tablet} {
       justify-content: center;
       align-items: center;
     }
@@ -62,6 +71,7 @@ const PhotoWrapper = styled.div`
     ${theme.colors.gradientLight},
     ${theme.colors.gradientDark}
   );
+  /* margin-right: 80px; */
   position: relative;
   &::before {
     position: absolute;
@@ -75,9 +85,13 @@ const PhotoWrapper = styled.div`
     background: url("/src/assets/images/abstract.svg") center / contain
       no-repeat;
     /* background: url(${iconsSprite}#abstract) center / contain no-repeat; */
+    @media ${theme.media.tablet} {
+      display: none;
+    }
   }
-  margin-right: 80px;
-
+  @media ${theme.media.tablet} {
+    margin-right: 0px;
+  }
 `;
 const MainTitle = styled.h1`
   ${font({
@@ -98,7 +112,7 @@ const MainTitle = styled.h1`
     background-clip: text;
     color: transparent;
   }
-    @media ${theme.media.mobile} {
+  @media ${theme.media.tablet} {
     margin-bottom: 30px;
   }
 `;
