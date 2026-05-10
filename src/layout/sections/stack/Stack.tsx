@@ -28,7 +28,7 @@ export function Stack({ id }: sectionIdType) {
           description="Technologies I’ve been working with recently"
         />
         <SkillsWrapper>
-          <Fade cascade={true} damping={0.07} direction={"up"} triggerOnce={true}>
+          <Fade cascade={true} damping={0.07} direction={"up"} triggerOnce={false}>
           {stack.map((item, index) => (
             
               <Skill>

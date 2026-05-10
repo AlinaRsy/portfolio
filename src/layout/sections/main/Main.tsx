@@ -19,7 +19,7 @@ export function Main({ id }: sectionIdType) {
             <span>AlinaRsy</span>
             <p>I'm a web developer</p>
           </MainTitle>
-          <Fade direction={"right"} triggerOnce={true}>
+          <Fade direction={"right"} triggerOnce={false}>
             <Tilt tiltMaxAngleX={10} tiltMaxAngleY={10}>
               <PhotoWrapper>
                 <Photo src={photo} alt="Photo" />

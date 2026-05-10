@@ -92,7 +92,7 @@ const MobileMenuPopup = styled.div<{ isOpen: boolean }>`
   width: 100%;
   height: 100vh;
   height: 100dvh;
-  background-color: #93efff;
+  background-color: #ffffff;
   z-index: 100000;
   display: none;
 
